@@ -1,0 +1,12 @@
+# requirements.txt for backend
+sqlalchemy
+mysql-connector-python
+python-jose[cryptography]
+passlib[bcrypt]
+pydantic
+dotenv
+flask
+flask-cors
+flask_jwt_extended
+python-dotenv
+flask_sqlalchemy

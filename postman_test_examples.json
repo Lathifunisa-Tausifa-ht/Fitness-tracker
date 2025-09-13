@@ -1,0 +1,145 @@
+{
+  "register": {
+    "method": "POST",
+    "url": "http://localhost:5000/register",
+    "body": {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "password": "password123",
+      "age": 30,
+      "weight": 75.5
+    },
+    "expected_response": {
+      "user_id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "age": 30,
+      "weight": 75.5
+    }
+  },
+  "login": {
+    "method": "POST",
+    "url": "http://localhost:5000/login",
+    "body": {
+      "email": "john@example.com",
+      "password": "password123"
+    },
+    "expected_response": {
+      "access_token": "<JWT_TOKEN>",
+      "token_type": "bearer"
+    }
+  },
+  "add_workout": {
+    "method": "POST",
+    "url": "http://localhost:5000/add_workout",
+    "headers": {
+      "Authorization": "Bearer <JWT_TOKEN>"
+    },
+    "body": {
+      "date": "2024-06-01",
+      "exercise_type": "Running",
+      "duration": 45,
+      "calories": 400
+    },
+    "expected_response": {
+      "workout_id": 1,
+      "date": "2024-06-01",
+      "exercise_type": "Running",
+      "duration": 45,
+      "calories": 400
+    }
+  },
+  "get_workouts": {
+    "method": "GET",
+    "url": "http://localhost:5000/get_workouts",
+    "headers": {
+      "Authorization": "Bearer <JWT_TOKEN>"
+    },
+    "expected_response": [
+      {
+        "workout_id": 1,
+        "date": "2024-06-01",
+        "exercise_type": "Running",
+        "duration": 45,
+        "calories": 400
+      }
+    ]
+  },
+  "update_workout": {
+    "method": "PUT",
+    "url": "http://localhost:5000/update_workout/1",
+    "headers": {
+      "Authorization": "Bearer <JWT_TOKEN>"
+    },
+    "body": {
+      "date": "2024-06-02",
+      "exercise_type": "Cycling",
+      "duration": 60,
+      "calories": 500
+    },
+    "expected_response": {
+      "msg": "Workout updated"
+    }
+  },
+  "delete_workout": {
+    "method": "DELETE",
+    "url": "http://localhost:5000/delete_workout/1",
+    "headers": {
+      "Authorization": "Bearer <JWT_TOKEN>"
+    },
+    "expected_response": {
+      "msg": "Workout deleted"
+    }
+  },
+  "filter_workouts": {
+    "method": "GET",
+    "url": "http://localhost:5000/filter_workouts?type=Running&start=2024-06-01&end=2024-06-30",
+    "headers": {
+      "Authorization": "Bearer <JWT_TOKEN>"
+    },
+    "expected_response": [
+      {
+        "workout_id": 1,
+        "date": "2024-06-01",
+        "exercise_type": "Running",
+        "duration": 45,
+        "calories": 400
+      }
+    ]
+  },
+  "weekly_summary": {
+    "method": "GET",
+    "url": "http://localhost:5000/weekly_summary",
+    "headers": {
+      "Authorization": "Bearer <JWT_TOKEN>"
+    },
+    "expected_response": [
+      {
+        "year": 2024,
+        "week": 22,
+        "calories": 400.0
+      }
+    ]
+  },
+  "monthly_summary": {
+    "method": "GET",
+    "url": "http://localhost:5000/monthly_summary",
+    "headers": {
+      "Authorization": "Bearer <JWT_TOKEN>"
+    },
+    "expected_response": [
+      {
+        "year": 2024,
+        "month": 6,
+        "calories": 400.0
+      }
+    ]
+  },
+  "health": {
+    "method": "GET",
+    "url": "http://localhost:5000/health",
+    "expected_response": {
+      "status": "ok"
+    }
+  }
+}
